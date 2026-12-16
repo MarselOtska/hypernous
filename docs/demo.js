@@ -1,12 +1,47 @@
+const art = document.querySelector('.art')
+const scene = art.querySelector('.scene')
+const motion = matchMedia('(prefers-reduced-motion: reduce)')
+let touchId = null
 
-const art=document.querySelector('.art'),scene=art.firstElementChild, motion=matchMedia('(prefers-reduced-motion: reduce)')
-art.addEventListener('pointermove',e=>{
- if(e.pointerType==='touch'||motion.matches)return
- const b=art.getBoundingClientRect()
- scene.style.setProperty('--rx',(0.5-(e.clientY-b.top)/b.height)*16+'deg')
- scene.style.setProperty('--ry',((e.clientX-b.left)/b.width-0.5)*24+'deg')
+function tilt(e) {
+  const box = art.getBoundingClientRect()
+  const fraction = (value, size) => Math.max(0, Math.min(1, value / size)) - 0.5
+  const x = fraction(e.clientX - box.left, box.width)
+  const y = fraction(e.clientY - box.top, box.height)
+  scene.style.setProperty('--rx', -y * 16 + 'deg')
+  scene.style.setProperty('--ry', x * (e.pointerType === 'touch' ? 42 : 24) + 'deg')
+}
+
+function center() {
+  touchId = null
+  art.classList.remove('dragging')
+  scene.style.removeProperty('--rx')
+  scene.style.removeProperty('--ry')
+}
+
+art.addEventListener('pointerdown', e => {
+  if (motion.matches || e.pointerType !== 'touch' || !e.isPrimary) return
+  touchId = e.pointerId
+  art.setPointerCapture(touchId)
+  art.classList.add('dragging')
+  tilt(e)
 })
-art.onpointerleave=()=>scene.removeAttribute('style')
+art.addEventListener('pointermove', e => {
+  if (motion.matches || !e.isPrimary) return
+  if (e.pointerType === 'touch' ? e.pointerId !== touchId : touchId !== null) return
+  tilt(e)
+})
+for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+  art.addEventListener(event, e => {
+    if (e.pointerId === touchId) center()
+  })
+}
+art.addEventListener('pointerleave', () => {
+  if (touchId === null) center()
+})
+motion.addEventListener('change', center)
+window.addEventListener('blur', center)
+
 const samples=[
 ['Find the latest invoice from Atlas in Mail.','Open Mail and focus Search.','Search for “Atlas invoice”.','Show the newest match for review.'],
 ['Rename the selected deck to Athens Brief.','Check the selection in Finder.','Preview “Athens Brief.key”.','Check for an existing file with that name.'],

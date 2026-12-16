@@ -50,6 +50,8 @@ open app/build/Hypernous.app
 
 Setup installs dependencies in a local virtual environment and records the service location in your Hypernous application support directory. The local build is ad-hoc signed. Start with **Demo** and synthetic data. Review the disclosure before granting any permissions. Never put keys in an issue, a commit or a screen recording.
 
+**Technology stack** · Swift and SwiftUI for macOS, Python for model orchestration, Rust for shared components and experimental clients, and HTML, CSS and JavaScript for the [interactive website](docs/).
+
 | Explore the source | What lives there |
 | --- | --- |
 | [Mac app](app/) | Swift interface, capture, input and on-device controls |
