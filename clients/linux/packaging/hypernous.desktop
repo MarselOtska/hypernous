@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Hypernous
+Comment=Open-source computer-use agent: full screen by default, Private mode for one app
+Exec=hypernous
+Icon=hypernous
+Terminal=true
+Categories=Utility;

@@ -8,7 +8,7 @@ Issues are public. Use invented examples. Never share credentials, customer file
 
 ## Native preview
 
-The native application is separate from the website. It is not available for public download here. Do not install unofficial builds or grant them access to your screen or keyboard.
+The native application is separate from the website. Its source is public. There is no official notarized installer. Inspect the code before building, avoid unofficial downloads, and only grant permissions you understand. See the [security review and open verification work](SECURITY-REVIEW.md).
 
 The app may share content with providers you configure. Local planning alone does not ensure all speech or decision processing stays on your device. Provider processing is not end-to-end encrypted. The preview has not been independently audited.
 

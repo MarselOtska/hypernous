@@ -1,15 +1,22 @@
 <div align="center">
   <a href="https://marselotska.github.io/hypernous/"><img src="docs/share.png" alt="Hypernous — A mind for your Mac. A sample command is paused for approval." width="920"></a>
   <h1>Hypernous · Υπέρνους</h1>
-  <p>A voice and screen assistant for Mac, developed by <a href="https://github.com/MarselOtska">Marsel Otska</a>.</p>
-  <p><strong><a href="https://marselotska.github.io/hypernous/#demo">Try the interactive demo</a></strong> · <a href="https://marselotska.github.io/hypernous/#screens">See the interface</a> · <a href="https://github.com/MarselOtska/hypernous/issues/new?template=workflow.yml">Suggest a task</a></p>
+  <p><strong>An independent, open-source alternative to OpenAI Skydive for Mac.</strong></p>
+  <p>Developed by <a href="https://github.com/MarselOtska">Marsel Otska</a> · Voice + screen control · Bring your own model</p>
+  <p><strong><a href="https://marselotska.github.io/hypernous/#demo">Try the browser demo</a></strong> · <a href="#build-on-your-mac">Build on your Mac</a> · <a href="https://github.com/MarselOtska/hypernous/issues/new?template=workflow.yml">Suggest a workflow</a></p>
 </div>
 
 > “Find the latest invoice from Atlas in Mail.”
 
-You remember the client. You don't remember the subject line, the date or which thread had the attachment. Hypernous is a Mac assistant for moments like that. Tell it what you're looking for, follow its pointers, and decide when it can act.
+You remember the client. You don't remember the subject line or which thread had the attachment. Ask Hypernous by voice or text. Have it point out the next click, preview a plan, or let it act in the app you select.
 
-**Public preview.** The [browser demo](https://marselotska.github.io/hypernous/) walks through three scripted examples. It needs no download, microphone, screen access, account or payment. This repository contains the website and product images. The native app is in development for Apple silicon and macOS 14 or later. No public installer is available.
+**Start in 20 seconds.** [Try three simulated commands](https://marselotska.github.io/hypernous/#demo) without installing anything, connecting a model or sharing your screen. The screenshots below show the actual native interface with sample data.
+
+## Why Hypernous?
+
+[OpenAI Skydive](https://openai.com/index/meet-skydive/) brings voice and desktop control to the ChatGPT Mac app. Hypernous takes an independent approach. Choose a compatible cloud or local model, inspect the [action checks](src/hypernous/safety/) and build the [native Swift client](app/Sources/HypernousApp/) yourself.
+
+Hypernous builds on the MIT-licensed work of the [original contributors](LICENSE). It is unaffiliated with OpenAI. This is a developer preview with no official signed public installer. No speed or feature parity is implied.
 
 ## See what the assistant sees
 
@@ -30,6 +37,29 @@ These are actual app views populated with sample tasks. Select an image for a fu
 
 Fresh installations start in Guide with one-app sharing. Memory and saving task history start off. Depending on your configuration, providers can receive screen images, app text and audio. [Read about privacy and security](SECURITY.md).
 
+## Build on your Mac
+
+Use an Apple silicon Mac running macOS 14 or later, Swift 6 with the Command Line Tools, and Python 3.12 or 3.13 (or [uv](https://docs.astral.sh/uv/)). Review [the setup script](scripts/install.sh) and [security notes](SECURITY.md) before running local code.
+
+```sh
+git clone https://github.com/MarselOtska/hypernous.git
+cd hypernous
+./scripts/install.sh --debug
+open app/build/Hypernous.app
+```
+
+Setup installs dependencies in a local virtual environment and records the service location in your Hypernous application support directory. The local build is ad-hoc signed. Start with **Demo** and synthetic data. Review the disclosure before granting any permissions. Never put keys in an issue, a commit or a screen recording.
+
+| Explore the source | What lives there |
+| --- | --- |
+| [Mac app](app/) | Swift interface, capture, input and on-device controls |
+| [Python service](src/hypernous/) | Planning, provider adapters and action checks |
+| [Protocol](protocol/) | Shared message formats |
+| [Additional clients](clients/) | Rust components and experimental Windows and Linux code |
+| [Python tests](tests/) and [Swift tests](app/Tests/) | Reproducible checks for behavior and safety |
+
+For local checks, run `app/scripts/test.sh`. With development dependencies installed, run `.venv/bin/python -m pytest`. See [the security review](SECURITY-REVIEW.md) for known limits. The release templates in this repository are inactive.
+
 ## Help shape the next demo
 
 What task do you repeat three times a week? [Suggest one workflow](https://github.com/MarselOtska/hypernous/issues/new?template=workflow.yml) with invented names and data. A good example is “In Mail, find the newest PDF from Atlas and show it to me without sending a reply.”
@@ -41,3 +71,8 @@ If you want release notifications, select **Watch → Custom → Releases** on t
 Υπέρνους combines the Greek ὑπέρ (“beyond”) and νοῦς (“mind”). The symbol joins Υ and Π.
 
 The website features an adapted [photograph of Apollo](https://commons.wikimedia.org/wiki/File:Head_Apollo_BM_Sc1547.jpg) by Marie-Lan Nguyen, licensed under [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). The image was cropped, isolated, recolored and given a digital texture. [Manrope font license](docs/OFL.txt).
+
+
+## License
+
+The application code is distributed under the [MIT license](LICENSE). Keep the copyright and permission notice in redistributed copies. The font and adapted photograph have their own licenses listed above.
