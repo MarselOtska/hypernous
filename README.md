@@ -16,7 +16,7 @@ You remember the client. You don't remember the subject line or which thread had
 
 [OpenAI Skydive](https://openai.com/index/meet-skydive/) brings voice and desktop control to the ChatGPT Mac app. Hypernous takes an independent approach. Use Ollama for local models or connect a cloud provider such as OpenAI, Anthropic or OpenRouter. Inspect the [action checks](src/hypernous/safety/) and build the [native Swift client](app/Sources/HypernousApp/) yourself.
 
-Hypernous builds on the MIT-licensed work of the [original contributors](LICENSE). It is unaffiliated with OpenAI. This is a developer preview with no official signed public installer. No speed or feature parity is implied.
+Hypernous builds on the MIT-licensed work of the [original contributors](LICENSE). It is unaffiliated with OpenAI. The developer beta is ad-hoc signed and has not been notarized by Apple. No speed or feature parity is implied.
 
 ## See what the assistant sees
 
@@ -36,6 +36,12 @@ These are actual app views populated with sample tasks. Select an image for a fu
 - **Drive** uses the mouse and keyboard after you enable it. Press **Esc twice within one second** to stop.
 
 Fresh installations start in Guide with one-app sharing. Memory and saving task history start off. Depending on your configuration, providers can receive screen images, app text and audio. [Read about privacy and security](SECURITY.md).
+
+## Download the Mac beta
+
+[Get Hypernous v0.2.0-beta.1 and SHA256SUMS](https://github.com/MarselOtska/hypernous/releases/tag/v0.2.0-beta.1) · Apple silicon · macOS 14+
+
+The disk image includes the Python service. This is a developer prerelease without a Developer ID signature or Apple notarization. macOS may block it. Keep your security settings enabled. If the beta is blocked, try the [browser demo](https://marselotska.github.io/hypernous/#demo) or build from source. Check the release notes before granting permissions.
 
 ## Build on your Mac
 
