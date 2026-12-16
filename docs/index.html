@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try three simulated voice commands and explore Hypernous, a Mac assistant by Marsel Otska. No installation or microphone access needed for the demo.">
+<link rel="canonical" href="https://marselotska.github.io/hypernous/">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta property="og:type" content="website"><meta property="og:title" content="Hypernous — A mind for your Mac">
+<meta property="og:description" content="What would you ask your Mac to do? Try three sample commands without giving the browser access to your screen.">
+<meta property="og:url" content="https://marselotska.github.io/hypernous/"><meta property="og:image" content="https://marselotska.github.io/hypernous/share.png">
+<meta property="og:image:alt" content="Hypernous command panel showing a sample search waiting for approval">
+<meta name="twitter:card" content="summary_large_image"><meta name="author" content="Marsel Otska">
+<title>Hypernous — Υπέρνους · Voice and screen assistant for Mac</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="site.css"></head>
+<body id="top">
+<div class="heroWrap"><header><a class="logo" href="#top"><img src="mark.svg" alt="">Hypernous</a><nav><a href="#demo">Demo</a><a href="#screens">Screenshots</a><a href="#questions">FAQ</a></nav><a class="pill" href="https://github.com/MarselOtska/hypernous">GitHub <svg viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a></header>
+<main class="hero">
+<div class="copy"><div class="eyebrow">Mac assistant · Preview</div>
+<h1>A mind for<span>your Mac.</span></h1>
+<p>Ask Hypernous to find an invoice in Mail or show you where to click. Start in Guide mode and decide when it can act.</p>
+<div class="actions"><a href="#demo" class="pill primary"><svg viewBox="0 0 24 24"><path d="M2 10v4m5-9v14m5-17v20m5-16v12m5-8v4" stroke-width="2"/></svg>Try the demo</a><a class="secondary" href="#screens">See the app <svg viewBox="0 0 24 24"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div></div>
+<div class="art"><div class="scene"><div class="orbit"></div><img class="portrait" src="apollo.webp" alt="A marble head of Apollo dissolving into blue digital points"><div class="orbit front"></div><div class="greek" lang="el">ΥΠΕΡΝΟΥΣ</div></div></div>
+</main><div class="end"><span><b>macOS 14+</b> · Apple silicon</span><i>✦</i><span>Choose your model</span><i>✦</i><span>Local or cloud</span><span class="micro">ΥΠΕΡ / ΝΟΥΣ &nbsp;·&nbsp; Beyond / Mind</span></div></div>
+<section class="demo" id="demo"><div><div class="eyebrow">Command preview</div><h2>Start with<br>a sentence.</h2><div class="tabbar" role="group" aria-label="Sample commands">
+<button aria-pressed="true"><svg viewBox="0 0 32 32"><rect x="3" y="6" width="26" height="20" rx="4"/><path d="m4 8 12 10L28 8M4 24l8-9m16 9-8-9"/></svg>Find an invoice in Mail</button>
+<button aria-pressed="false"><svg viewBox="0 0 32 32"><path d="M3 9a3 3 0 0 1 3-3h7l4 4h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2ZM3 14h26m-19 6h12"/></svg>Rename a presentation</button>
+<button aria-pressed="false"><svg viewBox="0 0 32 32"><path d="m3 16 13-12 13 12-13 12ZM9 16l7-6 7 6-7 6Z"/><circle cx="16" cy="16" r="2"/></svg>Show me where to click</button></div></div>
+<div class="result"><div class="micro">Simulated dry run</div><div class="wave" aria-hidden="true"></div><div aria-live="polite"><p id="quote"></p><ol id="steps"></ol></div><div class="note">This preview uses sample data. It cannot see or control your Mac.</div></div></section>
+<section id="screens"><div class="eyebrow">Inside Hypernous</div><h2>See every step.</h2>
+<p class="intro">Actual app screens with sample tasks. Select an image to open it at full size.</p>
+<div class="shots">
+<a class="tall" href="screens/popover.png"><img src="screens/popover.png" width="392" height="685" alt="Command panel showing a search paused before pressing Search"><strong>Commands</strong><span>Type or speak a request, then follow each action.</span></a>
+<a href="screens/history.png"><img src="screens/history.png" width="780" height="520" alt="Task history showing steps and elapsed time for a sample search"><strong>History</strong><span>Review a run and replay it in Dry-run.</span></a>
+<a href="screens/settings.png"><img src="screens/settings.png" width="700" height="520" alt="General settings including input mode, pointer speed and drawing preferences"><strong>Settings</strong><span>Choose how much control to give the assistant.</span></a></div></section>
+<section id="control"><div class="eyebrow">How it works</div><h2>You decide how far it goes.</h2><div class="features">
+<div class="feature"><svg viewBox="0 0 32 32"><path d="M3 13v6m6-11v16m7-21v26m7-21v16m6-11v6"/></svg><h3>Speak or type</h3><p>Hold your talk shortcut from any app. For quiet spaces, use the command field in the menu bar.</p></div>
+<div class="feature"><svg viewBox="0 0 32 32"><path d="M3 12V4h8m10 0h8v8M3 20v8h8m10 0h8v-8M6 16q10-14 20 0-10 14-20 0Z"/><circle cx="16" cy="16" r="3"/></svg><h3>Choose a mode</h3><p>Start with one app in Guide mode. Preview a plan in Dry-run. Use Background or Drive when you want Hypernous to act.</p></div>
+<div class="feature"><svg viewBox="0 0 32 32"><path d="M16 3 28 8v7q0 9-12 14Q4 24 4 15V8ZM10 15l4 4 8-8"/></svg><h3>Stay in control</h3><p>Review your confirmation settings before starting. To stop the assistant, press Esc twice within one second.</p></div></div></section>
+<section id="questions"><div class="eyebrow">Questions</div><h2>Before you begin.</h2>
+<details id="availability"><summary>Can I install Hypernous?</summary><p>The native app is in development for Apple silicon and macOS 14 or later. There is no public installer yet. Choose Watch on GitHub and select Releases to follow availability. Treat third-party download links as unverified.</p></details>
+<details><summary>What leaves my Mac?</summary><p>Depending on your settings, your model provider may receive screen images, app text and voice. Review the disclosure in the app. New Mac installations start with single-app sharing. On-device speech requires separate setup.</p></details>
+<details><summary>Do I need a subscription?</summary><p>The browser demo is free and uses scripted examples. No subscription is available. Real actions require a compatible model. Some cloud services charge for usage. A local model requires separate setup.</p></details>
+<details><summary>What does Hypernous mean?</summary><p>Υπέρνους is a coined name inspired by the Greek ὑπέρ, meaning “beyond,” and νοῦς, meaning “mind.” The emblem joins its first two letters, Υ and Π.</p></details></section>
+<section id="follow"><div class="eyebrow">Developed by <a href="https://github.com/MarselOtska">Marsel Otska</a></div><h2>What would you ask your Mac?</h2>
+<p class="intro">Suggest one task you repeat every day. Use an invented example and keep private information out of public issues.</p>
+<div class="actions"><a class="pill primary" href="https://github.com/MarselOtska/hypernous/issues/new?template=workflow.yml">Suggest a task ↗</a><a class="secondary" href="https://github.com/MarselOtska/hypernous">Follow on GitHub ↗</a></div>
+<p class="privacy">The demo uses scripted examples and requests no device permissions. This site has no analytics or signup form. GitHub Pages processes requests to serve it. <a href="https://github.com/MarselOtska/hypernous/security/policy">Security &amp; privacy ↗</a></p></section>
+<footer><a href="#top" class="logo"><img src="mark.svg" alt="">Hypernous</a><span>Developed by <a href="https://github.com/MarselOtska">Marsel Otska</a></span><span>Adapted <a href="https://commons.wikimedia.org/wiki/File:Head_Apollo_BM_Sc1547.jpg">Apollo photograph</a> by Marie-Lan Nguyen · <a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a></span></footer>
+<script src="demo.js"></script></body></html>

@@ -1,0 +1,29 @@
+name: Suggest a workflow
+description: Help Marsel choose the next demo. This is a public discussion.
+title: "[Workflow] "
+body:
+  - type: markdown
+    attributes:
+      value: "Only use invented examples. Never include personal data, screenshots or keys. [Report security issues privately](https://github.com/MarselOtska/hypernous/security/advisories/new)."
+  - type: input
+    id: app
+    attributes:
+      label: Which app do you use?
+      placeholder: Mail
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What would you say to Hypernous?
+      placeholder: Find the latest PDF from Atlas and show it to me.
+    validations:
+      required: true
+  - type: dropdown
+    id: control
+    attributes:
+      label: How much control would you give it?
+      options:
+        - Show me where to click
+        - Preview the steps
+        - Act after I approve
