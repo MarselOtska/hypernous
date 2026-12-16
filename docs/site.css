@@ -10,3 +10,12 @@
 @media(max-width:720px){.shots{display:flex;flex-direction:column;gap:36px}.shots a{width:100%}.shots .tall img{max-width:310px;align-self:center}.intro{font-size:16px}.actions{row-gap:15px}}
 
 details p a{text-decoration:underline;text-underline-offset:3px;color:var(--blue)}
+
+.copy .eyebrow a{pointer-events:auto}.eyebrow a:hover{text-decoration:underline}
+.contact-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr));gap:26px;margin:42px 0 28px}
+.contact-links a{border-top:1px solid #6d8edf77;padding:20px 0 12px;font-size:clamp(18px,1.52vw,24px);letter-spacing:-.4px;overflow-wrap:anywhere}
+.contact-links span{display:block;color:var(--blue);font:12px Menlo,monospace;text-transform:uppercase;letter-spacing:1.6px;margin-bottom:12px}
+.contact-links a:hover{color:var(--blue);border-color:var(--blue)}
+#contact .note{font-size:15px;max-width:670px;line-height:1.65}
+@media(max-width:920px){nav{gap:13px;font-size:13px}.contact-links{gap:12px}}
+@media(max-width:790px){nav{display:none}.eyebrow{letter-spacing:1.1px}}

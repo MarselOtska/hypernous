@@ -3,7 +3,7 @@
   <h1>Hypernous · Υπέρνους</h1>
   <p><strong>An independent, open-source alternative to OpenAI Skydive for Mac.</strong></p>
   <p>Developed by <a href="https://github.com/MarselOtska">Marsel Otska</a> · Voice + screen control · Bring your own model</p>
-  <p><strong><a href="https://marselotska.github.io/hypernous/#demo">Try the browser demo</a></strong> · <a href="#build-on-your-mac">Build on your Mac</a> · <a href="https://github.com/MarselOtska/hypernous/issues/new?template=workflow.yml">Suggest a workflow</a></p>
+  <p><strong><a href="https://marselotska.github.io/hypernous/#demo">Try the browser demo</a></strong> · <a href="#build-on-your-mac">Build on your Mac</a> · <a href="https://github.com/MarselOtska/hypernous/issues/new?template=workflow.yml">Suggest a workflow</a> · <a href="https://marselotska.github.io/hypernous/#contact">Hire Marsel</a></p>
 </div>
 
 > “Find the latest invoice from Atlas in Mail.”
@@ -14,7 +14,7 @@ You remember the client. You don't remember the subject line or which thread had
 
 ## Why Hypernous?
 
-[OpenAI Skydive](https://openai.com/index/meet-skydive/) brings voice and desktop control to the ChatGPT Mac app. Hypernous takes an independent approach. Choose a compatible cloud or local model, inspect the [action checks](src/hypernous/safety/) and build the [native Swift client](app/Sources/HypernousApp/) yourself.
+[OpenAI Skydive](https://openai.com/index/meet-skydive/) brings voice and desktop control to the ChatGPT Mac app. Hypernous takes an independent approach. Use Ollama for local models or connect a cloud provider such as OpenAI, Anthropic or OpenRouter. Inspect the [action checks](src/hypernous/safety/) and build the [native Swift client](app/Sources/HypernousApp/) yourself.
 
 Hypernous builds on the MIT-licensed work of the [original contributors](LICENSE). It is unaffiliated with OpenAI. This is a developer preview with no official signed public installer. No speed or feature parity is implied.
 
@@ -59,6 +59,14 @@ Setup installs dependencies in a local virtual environment and records the servi
 | [Python tests](tests/) and [Swift tests](app/Tests/) | Reproducible checks for behavior and safety |
 
 For local checks, run `app/scripts/test.sh`. With development dependencies installed, run `.venv/bin/python -m pytest`. See [the security review](SECURITY-REVIEW.md) for known limits. The release templates in this repository are inactive.
+
+## Work with Marsel Otska
+
+I build native macOS apps with SwiftUI, Python services for AI agents, and responsive web interfaces. I’m available for product engineering roles and freelance projects.
+
+[Contact me directly](https://marselotska.github.io/hypernous/#contact) · [Connect on LinkedIn](https://www.linkedin.com/in/marselotska/)
+
+Please keep client details and recruiting conversations out of public issues.
 
 ## Help shape the next demo
 
