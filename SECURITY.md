@@ -8,7 +8,7 @@ Issues are public. Use invented examples. Never share credentials, customer file
 
 ## Native preview
 
-The native application is separate from the website. Its source is public. The [developer beta](https://github.com/MarselOtska/hypernous/releases/tag/v0.2.0-beta.2) is ad-hoc signed and has no Apple notarization. Verify the SHA-256 checksum before opening the disk image. A checksum verifies file integrity, not developer identity. Inspect the code before building, avoid unofficial downloads, and only grant permissions you understand. See the [security review and open verification work](SECURITY-REVIEW.md).
+The native application is separate from the website. Its source is public. The [developer beta](https://github.com/MarselOtska/hypernous/releases/tag/v0.2.0-beta.3) is ad-hoc signed and has no Apple notarization. Verify the SHA-256 checksum before opening the disk image. A checksum verifies file integrity, not developer identity. Inspect the code before building, avoid unofficial downloads, and only grant permissions you understand. See the [security review and open verification work](SECURITY-REVIEW.md).
 
 The app may share content with providers you configure. Local planning alone does not ensure all speech or decision processing stays on your device. Provider processing is not end-to-end encrypted. The preview has not been independently audited.
 
