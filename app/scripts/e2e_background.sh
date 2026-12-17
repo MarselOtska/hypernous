@@ -11,8 +11,8 @@
 set -eu
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 APP="$ROOT/app"
-PY="${PYTHON:-python3}"
-HYPERNOUS_CLIENT="$APP/.build/debug/hypernous-client"
+PY="${PYTHON:-$ROOT/.venv/bin/python}"
+HYPERNOUS_CLIENT="${HYPERNOUS_CLIENT:-$APP/.build/debug/hypernous-client}"
 LOG="${E2E_LOG:-$ROOT/.scratch/e2e}"
 mkdir -p "$LOG"
 cleanup() {
@@ -28,9 +28,16 @@ PYTHONPATH="$ROOT/src" "$PY" -c 'import sys; from hypernous.cli import main; sys
 BRAINPID=$!
 sleep 2
 
-echo "== FixtureApp (opened in the background, never activated)"
+echo "== FixtureApp (background during test)"
 pkill -x FixtureApp 2>/dev/null || true
-open -g -n "$APP/build/FixtureApp.app"
+# On some macOS versions SwiftUI exposes controls only after first activation.
+if [ "${E2E_WARM_FIXTURE:-0}" = 1 ]; then
+  open -n "$APP/build/FixtureApp.app"
+  sleep 2
+  open -a Finder
+else
+  open -g -n "$APP/build/FixtureApp.app"
+fi
 sleep 2
 FIELD="$("$HYPERNOUS_CLIENT" locate --app FixtureApp --id search-field --in-app-frame)"
 BUTTON="$("$HYPERNOUS_CLIENT" locate --app FixtureApp --id search-button --in-app-frame)"
@@ -44,8 +51,9 @@ CLIENTPID=$!
 sleep 4
 
 echo "== frame guard: frames must show only FixtureApp"
-SEND="$("$HYPERNOUS_CLIENT" locate --app FixtureApp --id send-button)"
-PYTHONPATH="$ROOT/src" "$PY" "$APP/scripts/frame_guard.py" "$FIELD" "$BUTTON" "$SEND"
+SEND="$("$HYPERNOUS_CLIENT" locate --app FixtureApp --id send-button --in-app-frame)"
+SIZE="$(osascript -e 'tell application "System Events" to tell process "FixtureApp" to get size of window "FixtureApp"')"
+PYTHONPATH="$ROOT/src" "$PY" "$APP/scripts/frame_guard.py" --window-size "$SIZE" "$FIELD" "$BUTTON" "$SEND"
 
 echo "== brain act (through the safety gate and computer.commands)"
 "$PY" "$APP/scripts/brain_ctl.py" act "click $FIELD" 'type "Jev"' "click $BUTTON" | tee "$LOG/act.json"

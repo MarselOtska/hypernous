@@ -15,17 +15,36 @@ from hypernous.privacy import box_around, check  # noqa: E402
 
 
 def main(argv):
+    size = None
+    if argv[:1] == ["--window-size"]:
+        size = tuple(map(int, argv[1].split(",")))
+        argv = argv[2:]
     pts = [tuple(int(v) for v in a.split()) for a in argv]
     if not pts:
         print(__doc__)
         return 2
     out = call("observe")
     if "error" in out or "value" not in out:
-        print(f"frame_guard: no frame ({out})")
+        print("frame_guard: no frame available")
         return 1
     box = box_around([(x, y, 1, 1) for x, y in pts], 140, 160)
     try:
-        check(base64.b64decode(out["value"]["jpeg"]), box)
+        jpeg = base64.b64decode(out["value"]["jpeg"], validate=True)
+        if size:
+            from io import BytesIO
+
+            from PIL import Image
+
+            # FixtureApp has one window. Compare against its independent AX
+            # bounds plus CapturePlan's 8-point border on all four sides.
+            w, h = size
+            with Image.open(BytesIO(jpeg)) as image:
+                if image.size != (w + 16, h + 16):
+                    raise RuntimeError(f"unexpected private capture dimensions {image.size} for AX window {size}")
+            if not all(8 <= x < w + 8 and 8 <= y < h + 8 for x, y in pts):
+                raise RuntimeError("control outside the fixture window")
+            box = (8, 8, w + 7, h + 7)
+        check(jpeg, box)
     except RuntimeError as exc:
         print(f"frame_guard: {exc}")
         return 1

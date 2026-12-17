@@ -9,7 +9,7 @@ set -eu
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 APP="$ROOT/app"
 PY="${PYTHON:-$ROOT/.venv/bin/python}"
-HYPERNOUS_CLIENT="$APP/.build/debug/hypernous-client"
+HYPERNOUS_CLIENT="${HYPERNOUS_CLIENT:-$APP/.build/debug/hypernous-client}"
 LOG="${E2E_LOG:-$ROOT/.scratch/e2e-guide}"
 PORT="${E2E_PORT:-8799}"  # not the app's 8765
 mkdir -p "$LOG"
@@ -20,9 +20,16 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-echo "== FixtureApp (opened in the background, never activated)"
+echo "== FixtureApp (background during test)"
 pkill -x FixtureApp 2>/dev/null || true
-open -g -n "$APP/build/FixtureApp.app"
+# On some macOS versions SwiftUI exposes controls only after first activation.
+if [ "${E2E_WARM_FIXTURE:-0}" = 1 ]; then
+  open -n "$APP/build/FixtureApp.app"
+  sleep 2
+  open -a Finder
+else
+  open -g -n "$APP/build/FixtureApp.app"
+fi
 sleep 2
 FIELD="$("$HYPERNOUS_CLIENT" locate --app FixtureApp --id search-field --in-app-frame)"
 echo "   search-field at frame px $FIELD"
