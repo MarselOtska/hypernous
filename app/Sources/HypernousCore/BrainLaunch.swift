@@ -137,7 +137,10 @@ public enum BrainLaunch {
     public static func redact(_ text: String, secrets: [String]) -> String {
         var t = text
         for s in secrets where s.count >= 8 { t = t.replacingOccurrences(of: s, with: "[redacted]") }
-        let patterns = [(#"\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=\-]{6,}"#, "$1 [redacted]"),
+        let patterns = [
+            (#"\b((?:x[-_])?api[-_]?key|access[-_]?token|refresh[-_]?token|client[-_]?secret|password|token)(["']?\s*[:=]\s*["']?)[^&\s"',;}\]]+"#, "$1$2[redacted]"),
+            (#"\b(authorization["']?\s*[:=]\s*["']?)(?:(?:Bearer|Basic|Token)\s+)?[^\r\n"',;}\]]+"#, "$1[redacted]"),
+            (#"\b(Bearer|Basic)\s+[A-Za-z0-9._~+/=\-]{6,}"#, "$1 [redacted]"),
                         (#"\bsk-[A-Za-z0-9_\-]{8,}"#, "[redacted]"),
                         (#"\bAIza[0-9A-Za-z_\-]{30,}"#, "[redacted]"),
                         (#"([?&](?:key|api[_-]?key|access[_-]?token|token)=)[^&\s"']+"#, "$1[redacted]")]
@@ -317,13 +320,13 @@ public enum BrainLaunch {
     /// the brain shipped inside the app, so the fix is a fresh download, not
     /// `make app`.
     public static func explain(logTail: String, port: Int, bundled: Bool = false) -> String {
-        let t = logTail
+        let t = redact(logTail, secrets: [])
         if bundled && (t.contains("No module named") || t.contains("ModuleNotFoundError")
             || t.contains("Library not loaded") || t.contains("code signature")) {
-            return "Hypernous's built-in brain is damaged. Download Hypernous again and replace the app."
+            return "The built-in service could not load. Download Hypernous again from GitHub Releases and replace the app. Keep your existing settings."
         }
         if t.contains("No module named") || t.contains("ModuleNotFoundError") {
-            return "The brain's Python setup is incomplete. In the Hypernous folder, run: make app"
+            return "This source build is missing Python dependencies. Run make app in the Hypernous project, or install Hypernous.dmg from Releases."
         }
         if t.contains("already in use") || t.contains("Address already in use") || t.contains("Errno 48") {
             return "Port \(port) is taken by another program. Quit it, or change the brain URL in Settings."

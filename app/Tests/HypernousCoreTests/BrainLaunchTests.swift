@@ -193,6 +193,15 @@ import Testing
         #expect(throws: BrainLaunch.LaunchError.notInstalled) { try command(.init(python: "/gone/python"), files: []) }
     }
 
+    @Test func startupErrorsHideCredentials() {
+        for line in ["X-API-Key: privatevalue", "access_token=privatevalue", "Authorization: Token privatevalue",
+                     #"{"client_secret":"privatevalue"}"#, "password=privatevalue", "Authorization: Bearer privatevalue"] {
+            let message = BrainLaunch.explain(logTail: "network failure: " + line, port: 8765)
+            #expect(!message.contains("privatevalue"))
+            #expect(message.contains("network failure"))
+        }
+    }
+
     @Test func explainsCommonFailuresInPlainWords() {
         #expect(BrainLaunch.explain(logTail: "ModuleNotFoundError: No module named 'websockets'", port: 8765).contains("make app"))
         #expect(BrainLaunch.explain(logTail: "error: port 8765 is already in use.", port: 8765).hasPrefix("Port 8765 is taken"))
