@@ -5,25 +5,16 @@ import SwiftUI
 typealias P = Theme.Palette
 typealias T = Theme.Typography
 
-/// The first two letters of Υπέρνους share one upright.
+/// Use the same glass eye as Finder and the Dock.
 struct NousMark: View {
     var size: CGFloat = 16
     @Environment(\.accessibilityReduceMotion) var reduceMotion
     @ViewState private var hovering = false
 
-    static let outline: [CGPoint] = [
-        .init(x: 0, y: 3), .init(x: 6, y: 3), .init(x: 11, y: 11), .init(x: 16, y: 3),
-        .init(x: 31, y: 3), .init(x: 31, y: 29), .init(x: 25.5, y: 29), .init(x: 25.5, y: 8),
-        .init(x: 19, y: 8), .init(x: 14, y: 16), .init(x: 14, y: 29), .init(x: 8.5, y: 29),
-        .init(x: 8.5, y: 16)
-    ]
     var body: some View {
-        Path { path in
-            path.addLines(Self.outline.map { CGPoint(x: $0.x * size / 32, y: $0.y * size / 32) })
-            path.closeSubpath()
-        }
-        .fill(LinearGradient(colors: [P.canopyHi, P.canopyDeep], startPoint: .topLeading, endPoint: .bottomTrailing))
-        .frame(width: size, height: size)
+        Image(nsImage: NSApplication.shared.applicationIconImage)
+            .resizable()
+            .frame(width: size, height: size)
         .rotation3DEffect(.degrees(hovering && !reduceMotion ? 24 : 0), axis: (x: -0.3, y: 1, z: 0))
         .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: hovering)
         .onHover { hovering = $0 }

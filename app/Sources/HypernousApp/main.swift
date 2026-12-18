@@ -317,20 +317,18 @@ enum AppWindows {
     }
 }
 
-/// Menu-bar icon: template outline, with an orange dot during tasks or microphone capture.
+/// A monochrome island with a transparent iris and a blue active state.
 enum StatusIcon {
     static func image(running: Bool) -> NSImage {
         let size = NSSize(width: 18, height: 18)
         let img = NSImage(size: size, flipped: true) { _ in
-            let path = NSBezierPath()
-            for (index, point) in NousMark.outline.enumerated() {
-                let v = NSPoint(x: 1 + point.x / 2, y: 1 + point.y / 2)
-                if index == 0 { path.move(to: v) } else { path.line(to: v) }
-            }
-            path.close()
+            let path = NSBezierPath(roundedRect: NSRect(x: 0, y: 3, width: 18, height: 12),
+                                    xRadius: 6, yRadius: 6)
+            path.windingRule = .evenOdd
+            path.appendOval(in: NSRect(x: 4.5, y: 4.5, width: 9, height: 9))
+            path.appendOval(in: NSRect(x: 7, y: 7, width: 4, height: 4))
             (running ? NSColor.systemBlue : NSColor.black).setFill()
             path.fill()
-            if running { NSBezierPath(ovalIn: NSRect(x: 8.7, y: 11, width: 3.4, height: 3.4)).fill() }
             return true
         }
         img.isTemplate = !running
