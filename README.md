@@ -39,7 +39,7 @@ Fresh installations start in Guide with one-app sharing. Memory and saving task 
 
 ## Download the Mac beta
 
-[Get Hypernous v0.2.0-beta.3 and SHA256SUMS](https://github.com/MarselOtska/hypernous/releases/tag/v0.2.0-beta.3) · Apple silicon · macOS 14+
+[Get Hypernous v0.2.0-beta.4 and SHA256SUMS](https://github.com/MarselOtska/hypernous/releases/tag/v0.2.0-beta.4) · Apple silicon · macOS 14+
 
 The disk image includes the Python service. This is a developer prerelease without a Developer ID signature or Apple notarization. macOS may block it. Keep your security settings enabled. If the beta is blocked, try the [browser demo](https://marselotska.github.io/hypernous/#demo) or build from source. Check the release notes before granting permissions.
 
