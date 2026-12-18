@@ -317,17 +317,22 @@ enum AppWindows {
     }
 }
 
-/// A monochrome island with a transparent iris and a blue active state.
+/// A mouse silhouette with cutout eyes and a blue active state.
 enum StatusIcon {
     static func image(running: Bool) -> NSImage {
         let size = NSSize(width: 18, height: 18)
         let img = NSImage(size: size, flipped: true) { _ in
-            let path = NSBezierPath(roundedRect: NSRect(x: 0, y: 3, width: 18, height: 12),
-                                    xRadius: 6, yRadius: 6)
-            path.windingRule = .evenOdd
-            path.appendOval(in: NSRect(x: 4.5, y: 4.5, width: 9, height: 9))
-            path.appendOval(in: NSRect(x: 7, y: 7, width: 4, height: 4))
             (running ? NSColor.systemBlue : NSColor.black).setFill()
+            for x in [0.0, 11.0] {
+                NSBezierPath(ovalIn: NSRect(x: x, y: 1, width: 7, height: 7)).fill()
+            }
+            let path = NSBezierPath(roundedRect: NSRect(x: 1.5, y: 3.5, width: 15, height: 13),
+                                    xRadius: 6.5, yRadius: 6.5)
+            path.windingRule = .evenOdd
+            for x in [4.5, 10.5] {
+                path.appendOval(in: NSRect(x: x, y: 8, width: 3, height: 3.5))
+            }
+            path.appendOval(in: NSRect(x: 8, y: 12, width: 2, height: 1.5))
             path.fill()
             return true
         }

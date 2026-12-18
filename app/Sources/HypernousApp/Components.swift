@@ -5,7 +5,7 @@ import SwiftUI
 typealias P = Theme.Palette
 typealias T = Theme.Typography
 
-/// Use the same glass eye as Finder and the Dock.
+/// Use the same mouse as Finder and the Dock.
 struct NousMark: View {
     var size: CGFloat = 16
     @Environment(\.accessibilityReduceMotion) var reduceMotion

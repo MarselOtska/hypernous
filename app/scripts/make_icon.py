@@ -1,4 +1,4 @@
-"""Render the Hypernous glass eye. Run with NumPy and Pillow on macOS."""
+"""Render the Hypernous mouse. Run with NumPy and Pillow on macOS."""
 from pathlib import Path
 import subprocess
 import tempfile
@@ -30,39 +30,64 @@ def render():
     layer([45, 54, 113], glow(.04,.391,.50,.124)*.67)
     layer([21, 28, 72], glow(.02,.356,.41,.057)*.83)
 
-    # Rounded glass island with a directional rim and a curved reflection.
-    u = np.maximum(abs(x)-.278, 0)
-    r = np.hypot(u, y)
-    shell = smooth(r-.357)
-    layer([6, 9, 21], shell)
-    layer([65, 77, 106], shell*glow(-.28,-.35,.61,.21))
-    layer([92, 113, 190], shell*glow(.51,.28,.26,.11)*.62)
-    layer([171, 209, 255], shell*np.exp(-((r-.346)/.009)**2)*(.26-.60*y-.24*x))
-    layer([255,255,255], shell*glow(-.41,-.296,.17,.027)*.63)
-    layer([69, 95, 159], shell*glow(-.40,.17,.25,.13)*.24)
-    layer([4,8,18], smooth(r-.298)*.51)
+    # Soft graphite mouse. A fine, seeded nap softens the silhouette.
+    noise = np.random.default_rng(42).standard_normal(x.shape).astype('f')
+    def velvet(u, v, w, h, power=2, tone=1):
+        a, b = (x-u)/w, (y-v)/h
+        q = (abs(a)**power+abs(b)**power)**(1/power)
+        z = np.sqrt(np.maximum(0,1-q*q))
+        light = np.clip(.67*z-.34*a-.59*b,0,1)
+        edge = np.exp(-((q-.965)/.06)**2)
+        value = (10+tone*54*light**1.8 + edge*(14+12*a) + noise*(3+3*light))
+        layer(value[...,None]*[.90,.95,1.08]+[2,3,7],smooth((q-1)*w+.0028*noise))
+        return q
 
-    # Sapphire iris, radial fibres, dark limbal ring and glass catchlights.
-    d = np.hypot(x,y)
-    t = np.arctan2(y,x)
-    layer([5,12,24], smooth(d-.326))
-    layer([130,165,216], smooth(d-.314)*(.56+.8*y))
-    layer([10,24,57], smooth(d-.301))
-    iris = smooth(d-.283)
-    layer([26,80,209], iris)
-    layer([70,220,255], iris*(.52+1.9*y))
-    layer([106,70,226], iris*glow(.18,-.135,.19,.15)*.79)
-    fibres = np.sin(102*t+np.sin(43*t)*4+d*20)*np.cos(61*t-8*d)
-    layer([182,248,255], iris*(.22+.16*fibres)*np.exp(-((d-.212)/.053)**2))
-    layer([116,246,255], iris*np.exp(-((d-.271)/.012)**2)*.75)
-    layer([2,10,35], iris*np.exp(-((d-.16)/.032)**2)*.86)
-    pupil = np.hypot(x+.012,y+.015)
-    layer([3,6,19],smooth(pupil-.162))
-    layer([53,75,124],glow(-.055,-.119,.155,.067)*.53)
-    layer([218,249,255],glow(-.116,-.143,.085,.081)*.53)
-    layer([255,255,255],smooth(np.hypot(x+.111,y+.136)-.051))
-    layer([255,255,255],smooth(np.hypot(x+.028,y+.191)-.018))
-    layer([230,254,255],glow(.123,.193,.055,.022)*.83)
+    layer([32,26,49],glow(.03,.527,.48,.082)*.8)
+    for side in (-1,1):
+        u = .407*side
+        velvet(u,-.291,.276,.297)
+        r = np.hypot((x-u)/.191,(y+.282)/.211)
+        layer([22,33,81],smooth((r-1)*.19))
+        layer([81,145,250],smooth((r-1)*.19)*glow(u+.04,-.211,.186,.168))
+        layer([127,240,255],smooth((r-1)*.19)*glow(u+.076,-.182,.13,.10)*.65)
+
+    # The cheeks taper gently into the crown.
+    q=velvet(0,.097,.564+.066*(y-.08),.474,2.38)
+    layer([104,119,150],glow(-.154,-.245,.24,.098)*.16*smooth(q-1))
+    for side in (-1,1):
+        u = side*.231
+        layer([255,143,153],glow(side*.366,.241,.084,.046)*.83)
+        layer([255,197,187],glow(side*.363,.236,.052,.025)*.52)
+        # Recessed eyes with softbox and pin reflections.
+        d = np.hypot((x-u)/.119,(y-.092)/.142)
+        layer([3,5,11],glow(u,.092,.146,.169)*.8)
+        layer([144,151,178],smooth((d-1.07)*.12)*np.clip(.26+3*(y-.1),0,1))
+        layer([3,4,9],smooth((d-1)*.12))
+        layer([116,128,154],glow(u-.029,.009,.081,.047)*smooth((d-1)*.12)*.77)
+        layer([82,101,147],glow(u+.022,.196,.082,.026)*smooth((d-.96)*.12)*.51)
+        layer([255,255,255],smooth(np.hypot(x-u+.039,y-.04)-.034))
+        layer([255,255,255],smooth(np.hypot(x-u-.052,y-.14)-.013))
+    # The voice island follows the arc of the forehead.
+    band = np.hypot(np.maximum(abs(x)-.096,0),y+.188)
+    layer([124,150,194],smooth(band-.082)*.52)
+    layer([7,13,28],smooth(band-.076))
+    layer([46,125,225],glow(0,-.185,.126,.055)*.46)
+    for i, height in enumerate((.007,.024,.044,.024,.007)):
+        bar = np.hypot(x-(i-2)*.048,np.maximum(abs(y+.188)-height,0))
+        layer([57,171,255],np.exp(-(bar/.026)**2)*.6)
+        layer([161,238,255],smooth(bar-.012))
+    # Twin muzzle pads, a smile and a tiny rose nose.
+    for side in (-1,1):
+        layer([146,144,157],glow(.072*side,.268,.093,.074)*.40)
+    smile = np.hypot(abs(x)-.049,y-.274)
+    layer([7,6,14],smooth(abs(smile-.05)-.009)*smooth(.283-y))
+    nose = np.hypot(x/np.clip(.063-.45*(y-.24),.03,.09),(y-.239)/.044)
+    layer([12,7,18],glow(0,.259,.072,.052)*.85)
+    layer([193,91,111],smooth((nose-1)*.048))
+    layer([255,176,174],glow(-.012,.224,.046,.026)*smooth((nose-1)*.05))
+    layer([255,231,224],glow(-.023,.22,.014,.006))
+    for side in (-1,1):
+        velvet(.32*side,.477,.123,.106,2.4,1.26)
     return Image.fromarray(np.dstack((rgb,255*smooth(tile))).clip(0,255).astype('uint8'))
 
 
