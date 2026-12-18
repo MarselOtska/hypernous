@@ -545,7 +545,7 @@ struct SettingsView: View {
                     NousMark(size: 36)
                     VStack(alignment: .leading) {
                         Text("Hypernous").font(T.title)
-                        Text("Developed by Marsel Otska\nVersion \(Hypernous.version) · Beta 3").font(T.callout).foregroundStyle(P.ink2)
+                        Text("Developed by Marsel Otska\nVersion \(Hypernous.version) · Beta 4").font(T.callout).foregroundStyle(P.ink2)
                     }
                 }
             }
